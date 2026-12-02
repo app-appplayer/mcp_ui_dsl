@@ -1028,7 +1028,7 @@ Specialized input for numeric values. Shared rows per §2.6.0; `value` is `numbe
 | `decimalPlaces` | number | no | `0` | Decimal precision. |
 | `prefix` | string | no | — | Leading display text (e.g., `"$"`). |
 | `suffix` | string | no | — | Trailing display text. |
-| `thousandSeparator` | string \| boolean | no | — | Thousands separator for display; `false` disables grouping. |
+| `thousandSeparator` | string \| boolean | no | — | Thousands separator for display: a string is the separator, `true` groups with `,`, `false` disables grouping. |
 
 ### 2.6.13 `dateField`
 
@@ -1157,7 +1157,7 @@ Step-by-step wizard. Shared `binding` / `value` / `enabled` / `onChange` per §2
 
 ### 2.6.21 `numberStepper`
 
-Incremental numeric input with plus/minus buttons. Shared rows per §2.6.0; `value` is `number`.
+Incremental numeric input with plus/minus buttons. Shared rows per §2.6.0; `value` is `number`. With no bound value and no `value`, the stepper starts at `min`, or at `0` when `min` is not set.
 
 | Property | Type | Required | Default | Description |
 |----------|------|----------|---------|-------------|

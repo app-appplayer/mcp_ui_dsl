@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+### `numberField.thousandSeparator` · `numberStepper` start value (§2.6.12 · §2.6.21)
+
+`thousandSeparator` is `string | boolean`: a string is the separator, `true`
+groups with `,`, `false` disables grouping. A `numberStepper` with no bound
+value and no `value` starts at `min`, or at `0` without one. The generated
+widget reference and prompt card list every type a property accepts
+(`boolean | string`), not only the first.
+
 ### Chart value axis, joins, points and references (§10.2 · §10.2.1)
 
 `chart` gains `options.yAxis` (`min`, `max`, `minSpan`, `unit`), `curve`
