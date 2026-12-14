@@ -10,7 +10,10 @@ the platform's. A document that declares `light` or `dark` keeps it. §14.1.3
 names the document pins — `responsive.formFactor` on the page and the
 application, `auto` by default — and says a runtime never covers a host
 scope with one derived from width. The application and page schemas accept
-`responsive`.
+`responsive`. §14.1.2 states that a boundary is the width its class starts
+at, that one left out keeps its default, and that the application-level
+`breakpoints` (now in the application schema) wins per boundary over
+`theme.breakpoints`.
 
 ### Instrument-grade plotting (§10.2.2–§10.2.7, §10.33–§10.36, `conformance/plot.yaml`)
 
