@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+### Theme mode and form factor precedence (05 §5.2, 14 §14.1.3)
+
+§5.2 states how the mode resolves: a host pin (authoring previews only), state
+`theme.mode`, the declared mode, and for `system` the host's brightness, else
+the platform's. A document that declares `light` or `dark` keeps it. §14.1.3
+names the document pins — `responsive.formFactor` on the page and the
+application, `auto` by default — and says a runtime never covers a host
+scope with one derived from width. The application and page schemas accept
+`responsive`.
+
 ### Instrument-grade plotting (§10.2.2–§10.2.7, §10.33–§10.36, `conformance/plot.yaml`)
 
 Plots share one set of rules. §10.2.2 adds plot `padding` (number, sides or
