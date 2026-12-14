@@ -4,9 +4,10 @@
 
 ### Theme mode and form factor precedence (05 §5.2, 14 §14.1.3)
 
-§5.2 states how the mode resolves: state `theme.mode`, the declared mode (a
-binding such as `{{app.themeMode}}` stands in its place, and the theme schema
-now accepts one; an unknown value counts as `system`), and for `system` the host's brightness, else
+§5.2 states how the mode resolves: the document's `theme.mode` — the literal,
+or the current value of the state it is bound to (`{{app.themeMode}}`, the one
+way an application chooses its scheme at run time; the theme schema now
+accepts a binding; an unknown value counts as `system`) — and for `system` the host's brightness, else
 the platform's. A document that declares `light` or `dark` keeps it. §14.1.3
 names the document pins — `responsive.formFactor` on the page and the
 application, `auto` by default — and says a runtime never covers a host
