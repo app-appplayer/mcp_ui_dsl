@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+### Fields of the permission declaration (08 §8.4.2)
+
+The declaration's fields are stated next to its example: `paths`,
+`extensions` (with or without the dot, any case), `maxSize` (bytes, or text
+with a unit in powers of 1024), `domains`, `commands`, and the `system.info`
+list. A `maxSize` that is not a size is an invalid declaration.
+
 ### `onError` examples read the action-error shape (06 §6.5; 08 §8.2.1, §8.6.4)
 
 Three examples read `{{event.error.message}}`. An action's `onError` exposes

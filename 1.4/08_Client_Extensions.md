@@ -267,6 +267,17 @@ When a resource is unavailable, the runtime uses `fallback` if provided, otherwi
 }
 ```
 
+| Category | Field | Meaning |
+|----------|-------|---------|
+| `file.read`, `file.write` | `paths` | Directories the action may reach; a path outside every one of them is refused. |
+| `file.read`, `file.write` | `extensions` | File extensions the action may reach, written with or without the leading dot and compared without regard to case. Absent admits any extension. |
+| `file.write` | `maxSize` | Largest content one write may carry: a number of bytes, or text with a unit (`"512KB"`, `"10MB"`, `"1GB"`; units are powers of 1024). |
+| `network.http` | `domains` | Hosts a request may reach; `*.example.com` covers the base domain and its subdomains. |
+| `system.exec` | `commands` | Commands that may be run. |
+| `system.info` | — | A list of the items the page reads. |
+
+A category the declaration leaves out is not declared, and its actions are refused with `PERMISSION_DENIED`. A `maxSize` that is not a size is an invalid declaration; it is never read as no limit.
+
 ### 8.4.3 Trust Levels (4)
 
 | Level | Meaning | Permissions it adds |
