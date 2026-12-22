@@ -78,7 +78,7 @@ Example — read a file with error handling:
     "onError": {
       "type": "notification",
       "params": {
-        "message": "Failed to load config: {{event.error.message}}",
+        "message": "Failed to load config: {{event.message}}",
         "severity": "error"
       }
     }
@@ -549,7 +549,7 @@ Channel lifecycle actions accept four callback properties. All four MUST be supp
   },
   "onError": {
     "type": "notification",
-    "params": {"message": "{{event.error.message}}", "severity": "warning"}
+    "params": {"message": "{{event.message}}", "severity": "warning"}
   }
 }
 ```

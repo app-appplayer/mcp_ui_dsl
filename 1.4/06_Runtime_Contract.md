@@ -66,7 +66,7 @@ A `{"type": "tool", ...}` action maps to `tools/call` on the server:
   "tool": "loadDashboardData",
   "params": { "userId": "{{app.user.id}}" },
   "onSuccess": { "type": "state", "action": "set", "binding": "page.data", "value": "{{event.result}}" },
-  "onError":   { "type": "notification", "message": "{{event.error.message}}", "severity": "error" }
+  "onError":   { "type": "notification", "message": "{{event.message}}", "severity": "error" }
 }
 ```
 

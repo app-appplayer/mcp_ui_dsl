@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### `onError` examples read the action-error shape (06 §6.5; 08 §8.2.1, §8.6.4)
+
+Three examples read `{{event.error.message}}`. An action's `onError` exposes
+`event.code`, `event.message` and `event.details` (04 §4.3), so the examples
+now read `{{event.message}}`.
+
 ### Bytes from files, HTTP and resources (04 §4.5, §4.12.2, §4.12.5; 08 §8.2.5)
 
 `client.readFile` reads bytes: `encoding: base64` returns the content as
