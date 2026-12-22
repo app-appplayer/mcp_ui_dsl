@@ -273,6 +273,7 @@ When a resource is unavailable, the runtime uses `fallback` if provided, otherwi
 | `file.read`, `file.write` | `extensions` | File extensions the action may reach, written with or without the leading dot and compared without regard to case. Absent admits any extension. |
 | `file.write` | `maxSize` | Largest content one write may carry: a number of bytes, or text with a unit (`"512KB"`, `"10MB"`, `"1GB"`; units are powers of 1024). |
 | `network.http` | `domains` | Hosts a request may reach; `*.example.com` covers the base domain and its subdomains. |
+| `network.websocket` | `domains` | Hosts a `client.websocket` channel may reach, written as for `network.http`. A `network.http` declaration does not cover WebSocket connections. |
 | `system.exec` | `commands` | Commands that may be run. |
 | `system.info` | — | A list of the items the page reads (the keys of the `client.getSystemInfo` result); only these are handed back. `true` in place of the list covers every item. |
 
@@ -323,11 +324,13 @@ An application MAY declare a required `trustLevel`; escalating from a lower leve
 
 | Status | Meaning |
 |--------|---------|
-| `granted` | Active grant |
+| `granted` | Active grant: the user or the host granted it, or it is declared and asks for no consent |
 | `denied` | User explicitly denied |
-| `pending` | Not yet requested |
+| `pending` | Declared, and waiting for the user's consent |
 | `revoked` | Previously granted, then revoked |
-| `unavailable` | Feature not supported by the host |
+| `unavailable` | Not to be had on this page: the host has no such feature, the trust level (§8.4.3) does not admit it, or the declaration in effect (§8.4.2) leaves it out |
+
+The status is the one an action under the permission would meet on the page that reads it. `{{permissions.<name>}}` without `.status` is `true` when the declaration in effect declares the permission. Both forms read the same inside a sentence or an expression (`{{permissions.file.read.status == 'granted'}}`). A path under `permissions` that names no permission category (§8.4.1) is the document's own state.
 
 ### 8.4.6 Permission Revocation
 
@@ -480,6 +483,18 @@ stop it:
   }
 }
 ```
+
+A channel is held to the category its type runs under where the declaration in effect declares that category. The declaration in effect is that of the page that declared the channel, laid over the application's (§8.4.2); a channel declared on the application is held to the application's. A document that declares nothing for the category runs the channel unheld.
+
+| Type | Category | Held to, where declared |
+|------|----------|-------------------------|
+| `client.watchFile` | `file.read` | `paths` and `extensions`, over `path` |
+| `client.watchDirectory` | `file.read` | `paths`, over `path` |
+| `client.systemMonitor` | `system.info` | — |
+| `client.websocket` | `network.websocket` | `domains`, over the host of `url` |
+| `client.poll`, `client.mcpStream` | none | The action a poll invokes is weighed as any action is. |
+
+A channel the declared category does not admit, or whose category the user denied or revoked (§8.7), does not start: it stays `disconnected`, its `onError` fires with `event.code` `PERMISSION_DENIED`, and the `channel` action that asked for the start fails with the same code. When the category waits for the user's consent or was revoked, a start asked for by a `channel` action prompts the user (§8.4.4); a channel that starts on its own (`autoStart`, a restart after an error) has no one to ask and does not start until the consent is given.
 
 ### 8.6.3 Channel Lifecycle Actions
 

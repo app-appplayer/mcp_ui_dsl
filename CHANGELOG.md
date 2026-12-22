@@ -2,6 +2,25 @@
 
 ## [Unreleased]
 
+### What a channel is held to (08 §8.4.2, §8.6.2)
+
+Each channel type is named with the category it runs under. Where the
+declaration in effect declares that category the channel is held to it; a
+document that declares nothing for it runs the channel unheld. A channel the
+category does not admit, or whose category was denied or revoked, stays
+`disconnected` and its `onError` fires with `PERMISSION_DENIED`.
+`network.websocket` takes `domains`. A start asked for by a `channel` action
+prompts for a category that waits for consent; a channel starting on its own
+does not.
+
+### What a permission status says (08 §8.4.5)
+
+Each status is stated as what an action under the permission would meet on
+the page that reads it: `unavailable` covers a permission the trust level or
+the declaration in effect leaves out, `granted` one that is declared and asks
+for no consent. The bare `{{permissions.<name>}}` form and the reading of
+both forms inside sentences and expressions are stated.
+
 ### The declaration in effect on a page (01 §1.2; 08 §8.4.2)
 
 An ApplicationDefinition may carry `permissions`; it applies to every page.
