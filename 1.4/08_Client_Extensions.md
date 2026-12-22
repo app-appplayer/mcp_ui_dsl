@@ -274,6 +274,7 @@ When a resource is unavailable, the runtime uses `fallback` if provided, otherwi
 | `file.write` | `maxSize` | Largest content one write may carry: a number of bytes, or text with a unit (`"512KB"`, `"10MB"`, `"1GB"`; units are powers of 1024). |
 | `network.http` | `domains` | Hosts a request may reach; `*.example.com` covers the base domain and its subdomains. |
 | `network.websocket` | `domains` | Hosts a `client.websocket` channel may reach, written as for `network.http`. A `network.http` declaration does not cover WebSocket connections. |
+| `network.http`, `network.websocket` | `blockLocalhost` | Whether the device itself (`localhost`, loopback addresses) is refused even when `domains` lists it. `true` unless written; a document that talks to a server on the same device declares `"blockLocalhost": false` beside the host in `domains`. |
 | `system.exec` | `commands` | Commands that may be run. |
 | `system.info` | — | A list of the items the page reads (the keys of the `client.getSystemInfo` result); only these are handed back. `true` in place of the list covers every item. |
 
