@@ -5,8 +5,10 @@
 ### Bytes from files, HTTP and resources (04 §4.5, §4.12.2, §4.12.5; 08 §8.2.5)
 
 `client.readFile` reads bytes: `encoding: base64` returns the content as
-base64, `offset` and `length` select a byte range, and `size` is the whole
-file in bytes. An `offset` past the end fails with `INVALID_RANGE`; a read
+base64, `offset` and `length` select a byte range for text and base64 reads
+alike, and `size` is the whole file in bytes. A text range keeps whole
+characters, and the result's `offset` and `length` give the bytes actually
+read. An `offset` past the end fails with `INVALID_RANGE`; a read
 above the host's limit fails with `TOO_LARGE`, carrying the limit, so a large
 file is read in parts. `client.httpRequest` gains `responseType` (`json` ·
 `text` · `base64`) for the form of `event.data`; absent, the content type

@@ -556,13 +556,17 @@ Every client action shares a unified result envelope:
 |-------|------|---------|---------|
 | `path` | string | — | File to read |
 | `encoding` | string | `utf-8` | `utf-8` and other text encodings return text; `base64` returns the bytes as base64 |
-| `offset` | integer | `0` | First byte to read (`base64` only) |
-| `length` | integer | rest of file | Bytes to read (`base64` only) |
+| `offset` | integer | `0` | First byte to read |
+| `length` | integer | rest of file | Bytes to read |
 
 Result (`event.*`): `{path, content, encoding, offset, length, size,
-mimeType, lastModified}` — `size` is the whole file in bytes. An `offset`
-past the end fails with `INVALID_RANGE`; a read above the host's limit
-fails with `TOO_LARGE`, carrying the limit.
+mimeType, lastModified}` — `size` is the whole file in bytes; `offset` and
+`length` are the bytes actually read, so the next part starts at
+`offset + length`. A text read keeps whole characters: a range that would
+split a character is narrowed to the characters inside it, or widened to one
+whole character when it holds none. An `offset` past the end fails with
+`INVALID_RANGE`; a read above the host's limit fails with `TOO_LARGE`,
+carrying the limit, and is read in parts.
 
 ### 4.12.3 client.writeFile / client.saveFile
 
