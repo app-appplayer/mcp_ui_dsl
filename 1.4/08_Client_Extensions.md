@@ -497,6 +497,8 @@ A channel is held to the category its type runs under where the declaration in e
 
 A channel the declared category does not admit, or whose category the user denied or revoked (§8.7), does not start: it stays `disconnected`, its `onError` fires with `event.code` `PERMISSION_DENIED`, and the `channel` action that asked for the start fails with the same code. When the category waits for the user's consent or was revoked, a start asked for by a `channel` action prompts the user (§8.4.4); a channel that starts on its own (`autoStart`, a restart after an error) has no one to ask and does not start until the consent is given.
 
+A channel the host cannot run at all — a file or directory watch in a browser — is not weighed against a permission and the user is not asked: its `onError` fires with `event.code` `UNSUPPORTED`. A channel that cannot start reports it through its own `onError` and does not keep the other channels of the page from starting. The same holds for client actions: an action the host cannot do answers `UNSUPPORTED` without a permission prompt.
+
 ### 8.6.3 Channel Lifecycle Actions
 
 Canonical shape — `type: "channel"`, `action: "<lifecycle>"`:
@@ -555,8 +557,8 @@ Channel lifecycle actions accept four callback properties. All four MUST be supp
 | Callback | Fires when |
 |----------|-----------|
 | `onMessage` | A payload arrives from the channel (primary data path) |
-| `onError` | The channel reports an error (transport or protocol) |
-| `onConnect` | The channel transitions to `connected` |
+| `onError` | The channel reports an error (transport or protocol), including a connection that could not be made |
+| `onConnect` | The channel transitions to `connected`. A `client.websocket` channel is `connected` once the socket is open — not while it is still dialling or retrying |
 | `onDisconnect` | The channel transitions to `disconnected` (graceful or error-driven) |
 
 ```json
