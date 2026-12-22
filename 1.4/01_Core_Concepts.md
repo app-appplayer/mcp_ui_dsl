@@ -52,6 +52,7 @@ An ApplicationDefinition is the entry point. The runtime loads it first and deri
 | `state` | `{ "initial": object }` | no | v1.0 | Initial application-scope state. Accessible via `{{app.*}}`. See §1.6. |
 | `lifecycle` | LifecycleHooks | no | v1.0 | Application-lifetime hooks (see §1.5). |
 | `services` | `{ [name: string]: ServiceDefinition }` | no | v1.0 | Background services (polling, subscriptions) launched at app init. |
+| `permissions` | PermissionDeclaration | no | v1.1 | Permission declaration that applies to every page; a page's own declaration takes its place category by category. See [`08_Client_Extensions.md`](08_Client_Extensions.md) §8.4.2. |
 | `id` | string | no | v1.2 | Stable bundle identifier (reverse-DNS, e.g. `"com.example.myapp"`). See [`11_Bundle_Metadata.md`](11_Bundle_Metadata.md) §11.1. |
 | `description` | string | no | v1.2 | Short human-readable description. See [`11_Bundle_Metadata.md`](11_Bundle_Metadata.md) §11.1. |
 | `icon` | IconReference | no | v1.2 | App icon reference. See [`11_Bundle_Metadata.md`](11_Bundle_Metadata.md) §11.1. |

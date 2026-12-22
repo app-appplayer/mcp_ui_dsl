@@ -180,7 +180,7 @@ Every `client.*` action returns one of the two shapes below. Callbacks see the i
 }
 ```
 
-Common error codes: `PERMISSION_DENIED`, `CANCELED` (user-cancelled dialog), `NOT_FOUND`, `TIMEOUT`, `UNSUPPORTED`, `INVALID_PATH`, `INVALID_RANGE` (a byte range outside the file), `TOO_LARGE` (a read above the host's limit; the error carries the limit).
+Common error codes: `PERMISSION_DENIED`, `CANCELED` (user-cancelled dialog), `NOT_FOUND`, `TIMEOUT`, `UNSUPPORTED` (the host has no such capability, or does not read or write the named encoding), `INVALID_PATH`, `INVALID_CONTENT` (content its encoding cannot carry), `INVALID_RANGE` (a byte range outside the file), `TOO_LARGE` (a read above the host's limit; the error carries the limit).
 
 `client.notification` adds `NOTIFICATION_PERMISSION_DENIED`, `NOTIFICATION_DISABLED` and `NOTIFICATION_FAILED`, and answers `UNSUPPORTED` on a host with no notification port ([`04_Actions.md`](04_Actions.md) §4.12.9).
 
@@ -274,9 +274,11 @@ When a resource is unavailable, the runtime uses `fallback` if provided, otherwi
 | `file.write` | `maxSize` | Largest content one write may carry: a number of bytes, or text with a unit (`"512KB"`, `"10MB"`, `"1GB"`; units are powers of 1024). |
 | `network.http` | `domains` | Hosts a request may reach; `*.example.com` covers the base domain and its subdomains. |
 | `system.exec` | `commands` | Commands that may be run. |
-| `system.info` | — | A list of the items the page reads. |
+| `system.info` | — | A list of the items the page reads (the keys of the `client.getSystemInfo` result); only these are handed back. `true` in place of the list covers every item. |
 
 A category the declaration leaves out is not declared, and its actions are refused with `PERMISSION_DENIED`. A `maxSize` that is not a size is an invalid declaration; it is never read as no limit.
+
+An ApplicationDefinition MAY carry the same `permissions` object; it applies to every page. The declaration in effect for an action is that of the page the action was fired from: each category the page declares is the page's, and each category it leaves out is the application's. A page therefore narrows or widens one category without restating the others, and the pages of one application do not share what one of them declares.
 
 ### 8.4.3 Trust Levels (4)
 

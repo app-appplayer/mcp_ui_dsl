@@ -555,7 +555,7 @@ Every client action shares a unified result envelope:
 | Param | Type | Default | Meaning |
 |-------|------|---------|---------|
 | `path` | string | — | File to read |
-| `encoding` | string | `utf-8` | `utf-8` and other text encodings return text; `base64` returns the bytes as base64 |
+| `encoding` | string | `utf-8` | A text encoding (`utf-8`, `latin1`, `ascii`) returns text; `base64` returns the bytes as base64. An encoding the host does not read fails with `UNSUPPORTED`; it is never read as another encoding |
 | `offset` | integer | `0` | First byte to read |
 | `length` | integer | rest of file | Bytes to read |
 
@@ -583,7 +583,9 @@ carrying the limit, and is read in parts.
 }
 ```
 
-`client.saveFile` opens a save-as dialog and returns the user-selected path.
+`encoding` names how `content` becomes bytes: a text encoding (`utf-8` by default, `latin1`, `ascii`) writes the text under it, and `base64` writes the bytes the content encodes, so bytes read with `encoding: base64` are written back unchanged. With `append: true` the bytes are added to the end of the file. An encoding the host does not write fails with `UNSUPPORTED`, and content its encoding cannot carry — text outside the encoding, or text that is not base64 — fails with `INVALID_CONTENT`; neither writes anything.
+
+`client.saveFile` opens a save-as dialog and returns the user-selected path. It takes `content` and `encoding` as `client.writeFile` does, and settles them before the dialog opens.
 
 ### 4.12.4 client.listFiles
 

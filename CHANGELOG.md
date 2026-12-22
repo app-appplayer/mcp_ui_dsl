@@ -2,6 +2,20 @@
 
 ## [Unreleased]
 
+### The declaration in effect on a page (01 §1.2; 08 §8.4.2)
+
+An ApplicationDefinition may carry `permissions`; it applies to every page.
+An action is weighed against the page it was fired from: a category the page
+declares is the page's, one it leaves out is the application's. A
+`system.info` list hands back the listed items only.
+
+### Encodings of file reads and writes (04 §4.12.2, §4.12.3; 08 §8.2.5)
+
+`client.writeFile` and `client.saveFile` write `encoding: base64` content as
+its bytes. An encoding the host does not read or write fails with
+`UNSUPPORTED`, and content its encoding cannot carry fails with the new code
+`INVALID_CONTENT`.
+
 ### Fields of the permission declaration (08 §8.4.2)
 
 The declaration's fields are stated next to its example: `paths`,
