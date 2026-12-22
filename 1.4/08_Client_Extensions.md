@@ -270,7 +270,7 @@ When a resource is unavailable, the runtime uses `fallback` if provided, otherwi
 | Category | Field | Meaning |
 |----------|-------|---------|
 | `file.read`, `file.write` | `paths` | Directories the action may reach; a path outside every one of them is refused. |
-| `file.read`, `file.write` | `extensions` | File extensions the action may reach, written with or without the leading dot and compared without regard to case. Absent admits any extension. |
+| `file.read`, `file.write` | `extensions` | File extensions the action may reach, written with or without the leading dot and compared without regard to case. Absent admits any extension. A directory is held to `paths` alone: `client.listFiles` lists the files of the declared extensions and every directory. |
 | `file.write` | `maxSize` | Largest content one write may carry: a number of bytes, or text with a unit (`"512KB"`, `"10MB"`, `"1GB"`; units are powers of 1024). |
 | `network.http` | `domains` | Hosts a request may reach; `*.example.com` covers the base domain and its subdomains. |
 | `network.websocket` | `domains` | Hosts a `client.websocket` channel may reach, written as for `network.http`. A `network.http` declaration does not cover WebSocket connections. |
