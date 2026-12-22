@@ -180,7 +180,7 @@ Every `client.*` action returns one of the two shapes below. Callbacks see the i
 }
 ```
 
-Common error codes: `PERMISSION_DENIED`, `CANCELED` (user-cancelled dialog), `NOT_FOUND`, `TIMEOUT`, `UNSUPPORTED`, `INVALID_PATH`.
+Common error codes: `PERMISSION_DENIED`, `CANCELED` (user-cancelled dialog), `NOT_FOUND`, `TIMEOUT`, `UNSUPPORTED`, `INVALID_PATH`, `INVALID_RANGE` (a byte range outside the file), `TOO_LARGE` (a read above the host's limit; the error carries the limit).
 
 `client.notification` adds `NOTIFICATION_PERMISSION_DENIED`, `NOTIFICATION_DISABLED` and `NOTIFICATION_FAILED`, and answers `UNSUPPORTED` on a host with no notification port ([`04_Actions.md`](04_Actions.md) §4.12.9).
 

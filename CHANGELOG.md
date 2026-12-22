@@ -2,6 +2,18 @@
 
 ## [Unreleased]
 
+### Bytes from files, HTTP and resources (04 §4.5, §4.12.2, §4.12.5; 08 §8.2.5)
+
+`client.readFile` reads bytes: `encoding: base64` returns the content as
+base64, `offset` and `length` select a byte range, and `size` is the whole
+file in bytes. An `offset` past the end fails with `INVALID_RANGE`; a read
+above the host's limit fails with `TOO_LARGE`, carrying the limit, so a large
+file is read in parts. `client.httpRequest` gains `responseType` (`json` ·
+`text` · `base64`) for the form of `event.data`; absent, the content type
+decides as before. A resource's binary contents land at `binding` as
+`{blob, mimeType}`, not decoded, converted or dropped. `INVALID_RANGE` and
+`TOO_LARGE` join the common error codes.
+
 ### Where the DSL version is declared (01 §1.7.1)
 
 The `version` of an application or page definition is the only place a DSL

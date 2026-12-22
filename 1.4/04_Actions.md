@@ -222,6 +222,10 @@ a one-shot `read`, and the re-read after a reconnect. A document therefore reads
 first notification after it. A host that populates only some of those paths produces a page that
 looks like a stale cache: correct after an update, empty or one-update-behind before one.
 
+Binary content — resource contents that carry `blob` — lands as
+`{blob, mimeType}` with `blob` in base64, as the server sent it. A runtime
+does not decode, convert or drop it; a document hands it on as it is.
+
 Lifecycle: a subscription persists until the author fires an explicit `unsubscribe`, the MCP connection closes, or — when `autoUnsubscribe: true` was set on the subscribing page — the page unmounts. A subscription is therefore connection-scoped by default; `autoUnsubscribe` is the only knob that ties it to page scope.
 
 ## 4.6 Dialog Actions
@@ -548,6 +552,18 @@ Every client action shares a unified result envelope:
 }
 ```
 
+| Param | Type | Default | Meaning |
+|-------|------|---------|---------|
+| `path` | string | — | File to read |
+| `encoding` | string | `utf-8` | `utf-8` and other text encodings return text; `base64` returns the bytes as base64 |
+| `offset` | integer | `0` | First byte to read (`base64` only) |
+| `length` | integer | rest of file | Bytes to read (`base64` only) |
+
+Result (`event.*`): `{path, content, encoding, offset, length, size,
+mimeType, lastModified}` — `size` is the whole file in bytes. An `offset`
+past the end fails with `INVALID_RANGE`; a read above the host's limit
+fails with `TOO_LARGE`, carrying the limit.
+
 ### 4.12.3 client.writeFile / client.saveFile
 
 ```json
@@ -603,6 +619,10 @@ Every client action shares a unified result envelope:
   }
 }
 ```
+
+`responseType` (`json` | `text` | `base64`) sets the form of
+`event.data`. Absent, a JSON content type gives `json` and any other gives
+`text`.
 
 ### 4.12.6 client.getSystemInfo
 
